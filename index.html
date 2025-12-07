@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>My Movie Database</title>
+
+    <!-- Zewnętrzny plik z CSS -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <h1>My Favorite Movies To Watch</h1>
+        <p>Simple watchlist with add / edit / delete &amp; persistence.</p>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+
+        <div class="main-sections">
+
+            <!-- LEWA KOLUMNA: LISTA FILMÓW -->
+            <section class="column">
+                <h2>Titles</h2>
+
+                <ul class="movie-list" id="movieList"></ul>
+
+                <button id="deleteSelectedBtn" class="secondary-btn">
+                    Delete selected
+                </button>
+            </section>
+
+            <!-- PRAWA KOLUMNA: FORMULARZ -->
+            <section class="column">
+                <h2 id="formTitle">Add movie</h2>
+
+                <form id="addMovieForm" autocomplete="off">
+
+                    <div class="form-row">
+                        <label for="titleInput">Title</label>
+                        <input type="text" id="titleInput" required />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="yearInput">Year</label>
+                        <input type="number" id="yearInput" min="1888" max="2100" />
+                    </div>
+
+                    <div class="form-row">
+                        <label for="actorsInput">Actors</label>
+                        <input type="text" id="actorsInput" />
+                    </div>
+
+                    <div class="form-actions">
+                        <input type="submit" id="submitBtn" class="primary-btn" value="Add movie" />
+                        <button type="button" id="cancelEditBtn" class="secondary-btn" style="display: none;">
+                            Cancel edit
+                        </button>
+                        <span id="editBadge" class="edit-badge" style="display: none;">
+                            Editing existing movie…
+                        </span>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        © My Movie Database. All rights reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
